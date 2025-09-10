@@ -103,7 +103,7 @@ st.write(input_df)
 def encode_and_transform(input_df):
     for col in [list(d.keys())[0] for d in cat_cols_mapping]:
         le = le_encoder[col]
-        input_df[col] = input_df[col].map(lambda x: le.transform([x])[0] if x in le.classes_ else -1)
+        input_df[col] = le.transform(input_df[col])
 
     # Assuming scaler was fitted during training
     num_cols = [list(d.keys())[0] for d in num_cols_mapping]
@@ -111,10 +111,6 @@ def encode_and_transform(input_df):
 
     input_df = input_df[feature_order]
     return input_df
-
-input_df = encode_and_transform(input_df)
-
-prediction = model.predict(input_df)
 
 def map_prediction(prediction):
     st.header('The Prediction Is:')
@@ -124,4 +120,8 @@ def map_prediction(prediction):
     else:
         st.error("Chronic Kidney Disease Detected.")
 
-map_prediction(prediction)
+if st.button("Predict"):
+    input_df = encode_and_transform(input_df)
+    prediction = model.predict(input_df)
+    map_prediction(prediction)
+
