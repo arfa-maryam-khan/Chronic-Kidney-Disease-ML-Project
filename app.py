@@ -88,9 +88,12 @@ def collect_inputs():
     for col_dict in num_cols_mapping:
         for col, range_dict in col_dict.items():
             average = (range_dict['min']+range_dict['max'])//2
-            inputs[col] = st.sidebar.number_input(f"Enter {col.replace('_', ' ').title()}",
-                                                   min_value=range_dict['min'], max_value=range_dict['max'], value=average)
-
+            inputs[col] = st.sidebar.slider(
+                f"Enter {col.replace('_', ' ').title()}",
+                min_value=range_dict['min'],
+                max_value=range_dict['max'],
+                value=average
+            )
     return inputs
 
 st.sidebar.header("Enter Input Parameters")
@@ -115,7 +118,8 @@ def encode_and_transform(input_df):
 def map_prediction(prediction):
     st.header('The Prediction Is:')
     prediction = prediction[0]
-    if prediction == '0':
+    st.write(prediction)
+    if prediction == 0:
         st.success("Chronic Kidney Disease Not Detected.")
     else:
         st.error("Chronic Kidney Disease Detected.")
